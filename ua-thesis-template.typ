@@ -405,8 +405,9 @@
           ]
         ]
       )
-      v(0.5em)
+      v(2.5em)
       align(right, text(size: 26pt, weight: "bold")[#it.body])
+      v(1.5em)
     }
     
     #show heading.where(level: 1): set heading(supplement: [#str_chapter])
@@ -414,9 +415,11 @@
     // Spacing and sizing around body headings
     #show heading: it => {
       if it.level == 1 {
-        v(2em)
-        align(right,  it)
-        v(1.5em)
+        // The spacing and sizing for chapter heading is done in its show rule,
+        // otherwise the page numbers would be at the start of the page break
+        // because of the double wrapping. Additionally, this would trigger a
+        // pagebreak that would inserted extra blank pages before the chapter.
+        it
       } else if it.level == 2 {
         v(1.5em)
         text(size: 16pt, weight: "bold", it)
